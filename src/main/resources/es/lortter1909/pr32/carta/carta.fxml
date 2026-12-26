@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<fx:root type="StackPane"
+         prefWidth="160.0"
+         prefHeight="240.0"
+         minWidth="160.0"
+         minHeight="240.0"
+         maxWidth="160.0"
+         maxHeight="240.0"
+         xmlns="http://javafx.com/javafx/25"
+         xmlns:fx="http://javafx.com/fxml/1">
+
+   <children>
+
+      <!-- Cara frontal de la carta -->
+      <VBox fx:id="caraFrontal"
+            id="caraFrontal"
+            spacing="5"
+            alignment="CENTER"
+            style="-fx-background-color: #F2E6C9;
+                     -fx-border-color: #8B6914;
+                     -fx-border-width: 2;
+                     -fx-border-radius: 8;
+                     -fx-background-radius: 8;"
+            prefWidth="160"
+            prefHeight="240">
+
+         <children>
+
+            <Label fx:id="labelNombre"
+                   id="labelNombre"
+                   text="Fuego"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <Label fx:id="labelNivel"
+                   text="Nivel 1"
+                   style="-fx-font-size: 12px;"/>
+
+            <ImageView fx:id="imagenCarta"
+                       fitWidth="125"
+                       fitHeight="105"
+                       preserveRatio="true"/>
+
+            <Label fx:id="labelCoste"
+                   text="Energía: 1"
+                   style="-fx-font-weight: bold;"/>
+
+            <Label fx:id="labelPotencia"
+                   text="Potencia: 5"/>
+
+            <Label fx:id="labelDescripcion"
+                   text="Lanza una bola de fuego."
+                   wrapText="true"
+                   maxWidth="140"
+                   style="-fx-font-size: 10px;"
+                   alignment="CENTER"/>
+
+         </children>
+      </VBox>
+
+      <!-- Reverso de la carta -->
+      <StackPane fx:id="reverso"
+                 id="reverso"
+                 prefWidth="160"
+                 prefHeight="240"
+                 style="-fx-background-color: #173B70;
+                          -fx-border-color: #222222;
+                          -fx-border-width: 2;
+                          -fx-border-radius: 8;
+                          -fx-background-radius: 8;">
+
+         <children>
+            <Label text="★"
+                   style="-fx-font-size: 45px;"
+                   textFill="WHITE"/>
+         </children>
+
+      </StackPane>
+
+   </children>
+</fx:root>
+
