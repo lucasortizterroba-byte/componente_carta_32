@@ -2,7 +2,6 @@ package es.lortter1909.pr32.carta;
 
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.input.MouseButton;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -10,9 +9,12 @@ import javafx.stage.Stage;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
+import org.testfx.api.FxRobot;
 import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
-import org.testfx.api.FxRobot;
+
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -33,10 +35,9 @@ class CartaTest {
         raiz.layout();
     }
 
-    // Comprueba que el constructor inicializa correctamente los valores por defecto.
+    // Comprueba los valores iniciales del constructor.
     @Test
     void constructorInicializaValoresCorrectamente() {
-
         assertEquals("Fuego", carta.getNombre());
         assertEquals(1, carta.getNivel());
         assertEquals(1, carta.getCosteEnergia());
@@ -47,132 +48,137 @@ class CartaTest {
 
         assertFalse(carta.isSeleccionada());
         assertFalse(carta.isDesactivada());
+
+        assertFalse(carta.lookup("#caraFrontal").isVisible());
+        assertTrue(carta.lookup("#reverso").isVisible());
     }
 
-    // Comprueba que la propiedad nombre es observable y detecta cambios.
+    // Comprueba que las propiedades permiten modificar los valores.
     @Test
-    void propiedadNombreEsObservable(FxRobot robot) {
-
-        boolean[] cambioDetectado = {false};
-
+    void propiedadesPermitenModificarValores(FxRobot robot) {
         robot.interact(() -> {
-
-            carta.nombreProperty().addListener(
-                    (observable, valorAnterior, valorNuevo) -> {
-                        cambioDetectado[0] = true;
-                    }
-            );
-
             carta.nombreProperty().set("Rayo");
+            carta.nivelProperty().set(2);
+            carta.costeEnergiaProperty().set(3);
+            carta.potenciaProperty().set(10);
+            carta.descripcionProperty().set("Carta eléctrica");
+            carta.imagenProperty().set("Imagenes/rayo.png");
+            carta.colorReversoProperty().set("#000000");
         });
 
         assertEquals("Rayo", carta.getNombre());
-        assertTrue(cambioDetectado[0]);
+        assertEquals(2, carta.getNivel());
+        assertEquals(3, carta.getCosteEnergia());
+        assertEquals(10, carta.getPotencia());
+        assertEquals("Carta eléctrica", carta.getDescripcion());
+        assertEquals("Imagenes/rayo.png", carta.getImagen());
+        assertEquals("#000000", carta.getColorReverso());
     }
 
-    // Comprueba que cambiar el nombre actualiza el texto mostrado en la carta.
+    // Comprueba que la propiedad nombre es observable.
     @Test
-    void cambiarNombreActualizaTextoEnPantalla(FxRobot robot) {
+    void propiedadNombreEsObservable(FxRobot robot) {
+        AtomicBoolean cambioDetectado = new AtomicBoolean(false);
 
         robot.interact(() -> {
-            carta.nombreProperty().set("Rayo");
+            carta.nombreProperty().addListener(
+                    (observable, anterior, nuevo) ->
+                            cambioDetectado.set(true)
+            );
+
+            carta.setNombre("Rayo");
         });
 
-        Label etiqueta = robot.lookup("#labelNombre")
-                .queryAs(Label.class);
+        assertTrue(cambioDetectado.get());
+        assertEquals("Rayo", carta.getNombre());
+    }
+
+    // Comprueba que cambiar el nombre actualiza el texto de la carta.
+    @Test
+    void cambiarNombreActualizaTextoEnPantalla(FxRobot robot) {
+        robot.interact(() -> carta.setNombre("Rayo"));
+
+        Label etiqueta = robot.lookup("#labelNombre").queryAs(Label.class);
 
         assertEquals("Rayo", etiqueta.getText());
     }
 
-    // Comprueba que cambiar el nombre actualiza el color de la carta.
+    // Comprueba que cambiar el nombre actualiza el color.
     @Test
     void cambiarNombreActualizaColorDeCarta(FxRobot robot) {
+        robot.interact(() -> carta.setNombre("Rayo"));
 
-        robot.interact(() -> {
-            carta.nombreProperty().set("Rayo");
-        });
-
-        VBox caraFrontal = robot.lookup("#caraFrontal")
-                .queryAs(VBox.class);
+        VBox caraFrontal = robot.lookup("#caraFrontal").queryAs(VBox.class);
 
         assertTrue(caraFrontal.getStyle().contains("#F1C40F"));
     }
 
-    // Comprueba que un clic selecciona la carta.
+    // Comprueba que un clic real con FxRobot selecciona la carta.
     @Test
     void unClicSeleccionaLaCarta(FxRobot robot) {
-        robot.interact(() -> carta.setSeleccionada(false));
-
-        robot.interact(() -> carta.fireEvent(
-                new javafx.scene.input.MouseEvent(
-                        javafx.scene.input.MouseEvent.MOUSE_CLICKED,
-                        10, 10, 10, 10,
-                        javafx.scene.input.MouseButton.PRIMARY,
-                        1,
-                        false, false, false, false,
-                        true, false, false,
-                        true, false, false,
-                        null
-                )
-        ));
+        robot.clickOn(carta);
 
         assertTrue(carta.isSeleccionada());
     }
 
-    // Comprueba que una carta desactivada no permite la selección.
+    // Comprueba que un doble clic real muestra el anverso.
     @Test
-    void cartaDesactivadaNoPermiteSeleccion() {
+    void dobleClicMuestraCaraFrontal(FxRobot robot) {
+        robot.doubleClickOn(carta);
 
-        carta.setDesactivada(true);
+        assertTrue(carta.lookup("#caraFrontal").isVisible());
+        assertFalse(carta.lookup("#reverso").isVisible());
+    }
+
+    // Comprueba que una carta desactivada no permite seleccionarse.
+    @Test
+    void cartaDesactivadaNoPermiteSeleccion(FxRobot robot) {
+        robot.interact(() -> carta.setDesactivada(true));
+
+        robot.clickOn(carta);
 
         assertTrue(carta.isDesactivada());
         assertEquals(0.5, carta.getOpacity());
         assertFalse(carta.isSeleccionada());
     }
 
-    // Comprueba que un doble clic muestra la cara frontal de la carta.
+    // Comprueba que el callback de selección funciona.
     @Test
-    void dobleClicMuestraCaraFrontal(FxRobot robot) {
+    void eventoSeleccionNotificaElCambio(FxRobot robot) {
+        AtomicReference<Boolean> resultado = new AtomicReference<>();
 
         robot.interact(() -> {
-            carta.mostrarReverso();
+            carta.setAlSeleccionar((origen, seleccionada) ->
+                    resultado.set(seleccionada)
+            );
 
-            carta.fireEvent(new javafx.scene.input.MouseEvent(
-                    javafx.scene.input.MouseEvent.MOUSE_CLICKED,
-                    10, 10, 10, 10,
-                    javafx.scene.input.MouseButton.PRIMARY,
-                    2,
-                    false, false, false, false,
-                    true, false, false,
-                    true, false, false,
-                    null
-            ));
+            carta.setSeleccionada(true);
         });
 
-        assertTrue(carta.lookup("#caraFrontal").isVisible());
-        assertFalse(carta.lookup("#reverso").isVisible());
+        assertEquals(Boolean.TRUE, resultado.get());
     }
 
-    // Comprueba que una carta desactivada no permite seleccionar mediante un clic.
+    // Comprueba que el callback de volteo funciona.
     @Test
-    void cartaDesactivadaNoPermiteSeleccion(FxRobot robot) {
+    void eventoVoltearNotificaElCambio(FxRobot robot) {
+        AtomicReference<Boolean> resultado = new AtomicReference<>();
 
         robot.interact(() -> {
-            carta.setDesactivada(true);
+            carta.setAlVoltear((origen, frontal) ->
+                    resultado.set(frontal)
+            );
 
-            carta.fireEvent(new javafx.scene.input.MouseEvent(
-                    javafx.scene.input.MouseEvent.MOUSE_CLICKED,
-                    10, 10, 10, 10,
-                    javafx.scene.input.MouseButton.PRIMARY,
-                    1,
-                    false, false, false, false,
-                    true, false, false,
-                    true, false, false,
-                    null
-            ));
+            carta.mostrarCaraFrontal();
         });
 
-        assertFalse(carta.isSeleccionada());
+        assertEquals(Boolean.TRUE, resultado.get());
+    }
+
+    // Comprueba que no se permite establecer un nivel fuera del rango.
+    @Test
+    void nivelFueraDeRangoLanzaExcepcion() {
+        assertThrows(IllegalArgumentException.class,
+                () -> carta.setNivel(4));
     }
 }
 

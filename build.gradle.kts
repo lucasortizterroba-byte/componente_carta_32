@@ -59,6 +59,15 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
 
+    jvmArgs(
+        "--add-opens", "javafx.graphics/com.sun.javafx.application=ALL-UNNAMED",
+        "--add-opens", "javafx.graphics/com.sun.javafx.scene=ALL-UNNAMED",
+        "--add-opens", "javafx.graphics/com.sun.javafx.scene.traversal=ALL-UNNAMED",
+        "--add-opens", "javafx.graphics/javafx.scene=ALL-UNNAMED",
+        "--add-opens", "javafx.controls/com.sun.javafx.scene.control=ALL-UNNAMED",
+        "--add-opens", "javafx.base/com.sun.javafx.event=ALL-UNNAMED"
+    )
+
     testLogging {
         showStandardStreams = true
     }
@@ -66,5 +75,14 @@ tasks.test {
 
 tasks.jar {
     archiveBaseName.set("carta-component")
+
+    exclude(
+        "es/lortter1909/pr32/carta/HelloApplication.class",
+        "es/lortter1909/pr32/carta/HelloController.class",
+        "es/lortter1909/pr32/carta/Launcher.class",
+        "es/lortter1909/pr32/carta/hello-view.fxml",
+        "prueba-carta.fxml",
+        "com/**"
+    )
 }
 

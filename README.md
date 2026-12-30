@@ -1,51 +1,66 @@
-# Componente Carta
+# Componente Carta - JavaFX
 
-Componente personalizado reutilizable desarrollado con JavaFX para la práctica 3.2 de Desarrollo de Interfaces.
+**Versión:** 1.0.0  
+**Tecnología:** JavaFX  
+**Paquete:** `es.lortter1909.pr32.carta`
 
-## Características
+## 1. Descripción
 
-- Componente visual de carta desarrollado con JavaFX.
-- Interfaz definida mediante FXML.
-- Imágenes y recursos incluidos en el proyecto.
-- Propiedades configurables: nombre, nivel, coste de energía, potencia, descripción, imagen y color del reverso.
-- Selección y desactivación de cartas.
-- Cambio entre la cara frontal y el reverso.
-- Pruebas automatizadas con JUnit 5 y TestFX.
+Componente gráfico reutilizable desarrollado con JavaFX que representa una carta de un juego.
 
-## Tecnologías
+Permite mostrar el anverso y el reverso, seleccionar y desactivar cartas, modificar sus propiedades y gestionar eventos de interacción.
 
-- Java 25
-- JavaFX 25
-- Gradle
-- JUnit 5
-- TestFX
+## 2. Características principales
 
-## Compilar y ejecutar las pruebas
+- Visualización del anverso y reverso.
+- Selección mediante un clic.
+- Cambio de cara mediante doble clic.
+- Personalización del nombre, nivel, coste de energía, potencia y descripción.
+- Personalización del color del reverso.
+- Carga de imágenes.
+- Estado desactivado con reducción de opacidad.
+- Eventos propios para selección, volteo y arrastre.
 
-Desde la terminal, en la carpeta raíz del proyecto:
+## 3. Tecnologías utilizadas
 
-```powershell
-.\gradlew clean test
+- Java 25.
+- JavaFX 25.
+- FXML.
+- Gradle.
+- JUnit 5.
+- TestFX.
+- IntelliJ IDEA.
+- Scene Builder.
+
+## 4. Instalación e integración
+
+### 4.1. Descargar el componente
+
+Descargar el archivo `carta-component-1.0.0.jar` desde la sección Releases del repositorio de GitHub.
+
+### 4.2. Añadirlo a un proyecto Gradle
+
+Copiar el JAR dentro de la carpeta `libs` del proyecto e incluir esta dependencia en `build.gradle`:
+
+```kotlin
+dependencies {
+    implementation(files("libs/carta-component-1.0.0.jar"))
+}
 ```
 
-## Generar el JAR
+El proyecto que lo utilice también debe tener configurados los módulos JavaFX necesarios.
 
-```powershell
-.\gradlew clean jar
-```
+### 4.3. Importarlo en Scene Builder
 
-El archivo generado se encuentra en:
+1. Abrir Scene Builder.
+2. Acceder a Library → JAR/FXML Manager.
+3. Seleccionar la opción para añadir un JAR desde el sistema de archivos.
+4. Elegir `carta-component-1.0.0.jar`.
+5. Comprobar que aparece en la categoría Custom.
+6. Arrastrar el componente Carta al lienzo.
 
-`build/libs/carta-component-1.0.0.jar`
+## 5. API del componente
 
-## Estructura del componente
+### 5.1. Propiedades configurables
 
-El componente principal es `Carta`, incluido en el paquete:
-
-`es.lortter1909.pr32.carta`
-
-Su interfaz FXML y sus imágenes se incluyen como recursos dentro del JAR.
-
-## Autor
-
-Lucas Ortiz Terroba
+| Propiedad | Tipo | Valor
