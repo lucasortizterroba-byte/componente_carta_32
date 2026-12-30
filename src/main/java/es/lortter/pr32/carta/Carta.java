@@ -1,4 +1,4 @@
-package es.lortter1909.pr32.carta;
+package es.lortter.pr32.carta;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -7,6 +7,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.Dragboard;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -135,8 +136,7 @@ public class Carta extends StackPane {
     private void configurarEventos() {
 
 
-        setOnMouseClicked(event -> {
-
+        addEventFilter(MouseEvent.MOUSE_CLICKED, event -> {
             if (desactivada.get()) {
                 return;
             }

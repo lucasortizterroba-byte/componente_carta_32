@@ -1,5 +1,5 @@
 
-package es.lortter1909.pr32.carta;
+package es.lortter.pr32.carta;
 
 import javafx.fxml.FXML;
 
@@ -20,11 +20,12 @@ public class HelloController {
 
         cartaActual.setNombre("Fuego");
         cartaActual.setNivel(2);
+        cartaActual.setDesactivada(true);
         cartaActual.setCosteEnergia(2);
         cartaActual.setPotencia(10);
         cartaActual.setDescripcion("Prueba de carta de fuego.");
         cartaActual.setImagen(
-                "/es/lortter1909/pr32/carta/Imagenes/fuego.png"
+                "/es/lortter/pr32/carta/Imagenes/fuego.png"
         );
         cartaActual.setColorReverso("#8B2500");
 
@@ -39,7 +40,7 @@ public class HelloController {
         cartaSiguiente.setPotencia(15);
         cartaSiguiente.setDescripcion("Prueba de escudo psi.");
         cartaSiguiente.setImagen(
-                "/es/lortter1909/pr32/carta/Imagenes/escudo.png"
+                "/es/lortter/pr32/carta/Imagenes/escudo.png"
         );
         cartaSiguiente.setColorReverso("#4A235A");
 

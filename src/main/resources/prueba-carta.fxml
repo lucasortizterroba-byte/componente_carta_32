@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import es.lortter1909.pr32.carta.Carta?>
+<?import es.lortter.pr32.carta.Carta?>
 <?import javafx.scene.layout.AnchorPane?>
 
 

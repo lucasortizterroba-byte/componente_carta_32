@@ -1,4 +1,4 @@
-package es.lortter1909.pr32.carta;
+package es.lortter.pr32.carta;
 
 import javafx.application.Application;
 

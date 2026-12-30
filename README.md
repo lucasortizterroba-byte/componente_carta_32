@@ -64,3 +64,17 @@ El proyecto que lo utilice también debe tener configurados los módulos JavaFX 
 ### 5.1. Propiedades configurables
 
 | Propiedad | Tipo | Valor
+
+## Capturas de pantalla
+
+### Reverso de la carta
+![Reverso de la carta](docs/capturas/adelante.png)
+
+### Anverso de la carta
+![Anverso de la carta](docs/capturas/atras.png)
+
+### Carta seleccionada
+![Carta seleccionada](docs/capturas/seleccionada.png)
+
+### Carta desactivada
+![Carta desactivada](docs/capturas/desactivada.png)

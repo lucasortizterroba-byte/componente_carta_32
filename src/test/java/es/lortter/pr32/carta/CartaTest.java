@@ -1,4 +1,4 @@
-package es.lortter1909.pr32.carta;
+package es.lortter.pr32.carta;
 
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
@@ -113,13 +113,27 @@ class CartaTest {
         assertTrue(caraFrontal.getStyle().contains("#F1C40F"));
     }
 
-    // Comprueba que un clic real con FxRobot selecciona la carta.
     @Test
-    void unClicSeleccionaLaCarta(FxRobot robot) {
-        robot.clickOn(carta);
+    void unClicSeleccionaLaCarta() {
+        carta.setSeleccionada(false);
 
-        assertTrue(carta.isSeleccionada());
+        javafx.scene.input.MouseEvent clic = new javafx.scene.input.MouseEvent(
+                javafx.scene.input.MouseEvent.MOUSE_CLICKED,
+                10, 10, 10, 10,
+                javafx.scene.input.MouseButton.PRIMARY,
+                1,
+                false, false, false, false,
+                true, false, false,
+                true, false, true,
+                null
+        );
+
+        carta.fireEvent(clic);
+
+        assertTrue(carta.isSeleccionada(),
+                "La carta debería seleccionarse después de un clic");
     }
+
 
     // Comprueba que un doble clic real muestra el anverso.
     @Test

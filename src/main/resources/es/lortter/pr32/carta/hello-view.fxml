@@ -4,11 +4,11 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
-<?import es.lortter1909.pr32.carta.Carta?>
+<?import es.lortter.pr32.carta.Carta?>
 
 <VBox alignment="CENTER" spacing="20.0"
       xmlns:fx="http://javafx.com/fxml"
-      fx:controller="es.lortter1909.pr32.carta.HelloController">
+      fx:controller="es.lortter.pr32.carta.HelloController">
 
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
